@@ -74,3 +74,31 @@ h1 em { color: var(--green-deep); font-family: Georgia, "Times New Roman", serif
 .round-button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--ink); color: #fff; cursor: pointer; font-size: 11px; font-weight: 750; white-space: nowrap; transition: transform .16s ease, background .16s ease; }
 .round-button:hover { transform: translateY(-1px); background: var(--green-deep); }
 .round-button span:last-child { color: var(--green); font-size: 18px; line-height: 1; }
+
+.cell:focus-visible, .round-button:focus-visible, .reset-scores:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.cell.is-winning { border-color: transparent; background: var(--green); color: var(--green-deep); transform: scale(.98); }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(360px, .95fr); gap: 36px; }
+  h1 { font-size: clamp(56px, 8vw, 78px); }
+}
+@media (max-width: 720px) {
+  .page-shell { width: min(100% - 32px, 520px); }
+  .site-header { padding: 20px 0; }
+  .header-note { font-size: 8px; letter-spacing: .12em; }
+  .layout { display: flex; flex-direction: column; align-items: stretch; gap: 30px; min-height: auto; padding: 34px 0 46px; }
+  .intro { padding-left: 0; }
+  .eyebrow { margin-bottom: 17px; }
+  h1 { font-size: clamp(58px, 16vw, 82px); }
+  .intro__copy { margin: 18px 0 24px; font-size: 14px; }
+  .how-to-play { padding-top: 15px; }
+  .game-card { padding: 22px; border-radius: 24px; }
+  .game-card__top { margin-bottom: 18px; }
+  .board { gap: 7px; padding: 7px; border-radius: 18px; }
+  .cell { border-radius: 13px; }
+  .game-controls { align-items: stretch; flex-direction: column; }
+  .round-button { width: 100%; }
+  .site-footer { gap: 14px; font-size: 8px; letter-spacing: .12em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
