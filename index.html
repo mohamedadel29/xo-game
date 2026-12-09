@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f5ef">
   <title>XO Studio — Tic-Tac-Toe</title>
-  <!-- Styles and game logic are added in feature branches. -->
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
 <body>
   <div class="page-shell">
@@ -33,9 +34,20 @@
           <div class="turn-pill" aria-label="Current turn"><span id="turn-symbol">X</span><span id="turn-copy">to play</span></div>
         </div>
         <div class="board" id="board" role="group" aria-label="Tic-Tac-Toe board">
-          <!-- BOARD_CELLS -->
+          <button class="cell" type="button" data-cell-index="0" aria-label="Row 1, column 1"></button>
+          <button class="cell" type="button" data-cell-index="1" aria-label="Row 1, column 2"></button>
+          <button class="cell" type="button" data-cell-index="2" aria-label="Row 1, column 3"></button>
+          <button class="cell" type="button" data-cell-index="3" aria-label="Row 2, column 1"></button>
+          <button class="cell" type="button" data-cell-index="4" aria-label="Row 2, column 2"></button>
+          <button class="cell" type="button" data-cell-index="5" aria-label="Row 2, column 3"></button>
+          <button class="cell" type="button" data-cell-index="6" aria-label="Row 3, column 1"></button>
+          <button class="cell" type="button" data-cell-index="7" aria-label="Row 3, column 2"></button>
+          <button class="cell" type="button" data-cell-index="8" aria-label="Row 3, column 3"></button>
         </div>
-        <!-- GAME_CONTROLS -->
+        <div class="game-controls">
+          <p class="game-status" id="game-status" role="status" aria-live="polite">Player X goes first. Make your move.</p>
+          <button class="round-button" id="restart-round" type="button"><span>Start a new round</span><span aria-hidden="true">↻</span></button>
+        </div>
       </section>
     </main>
 
