@@ -3,6 +3,17 @@ const gameStatus = document.querySelector("#game-status");
 const turnSymbol = document.querySelector("#turn-symbol");
 const turnCopy = document.querySelector("#turn-copy");
 const restartButton = document.querySelector("#restart-round");
+const resetScoresButton = document.querySelector("#reset-scores");
+const scoreX = document.querySelector("#score-x");
+const scoreO = document.querySelector("#score-o");
+const scoreDraws = document.querySelector("#score-draws");
+let scores = { X: 0, O: 0, draws: 0 };
+
+function updateScores() {
+  scoreX.textContent = scores.X;
+  scoreO.textContent = scores.O;
+  scoreDraws.textContent = scores.draws;
+}
 const boardState = Array(9).fill("");
 let activeMark = "X";
 let roundLocked = false;
@@ -39,12 +50,16 @@ function selectCell(index) {
   if (winningPattern) {
     roundLocked = true;
     winningPattern.forEach((winningIndex) => cells[winningIndex].classList.add("is-winning"));
+    scores[activeMark] += 1;
+    updateScores();
     gameStatus.textContent = "Player " + activeMark + " wins the round!";
     cells.forEach((square) => { square.disabled = true; });
     return;
   }
   if (boardState.every(Boolean)) {
     roundLocked = true;
+    scores.draws += 1;
+    updateScores();
     gameStatus.textContent = "It's a draw. Start another round?";
     cells.forEach((square) => { square.disabled = true; });
     return;
@@ -71,3 +86,5 @@ cells.forEach((cell, index) => {
 });
 restartButton.addEventListener("click", resetRound);
 showTurn();
+
+updateScores();
