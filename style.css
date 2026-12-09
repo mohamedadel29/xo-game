@@ -49,3 +49,28 @@ h1 em { color: var(--green-deep); font-family: Georgia, "Times New Roman", serif
 .turn-pill { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 13px 6px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; font-weight: 700; white-space: nowrap; }
 .turn-pill span:first-child { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 50%; background: var(--green); color: var(--green-deep); font-size: 13px; font-weight: 900; }
 .site-footer { display: flex; justify-content: space-between; padding: 20px 0 28px; border-top: 1px solid rgba(21, 43, 39, .10); font-size: 9px; }
+
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px; border-radius: 24px; background: #f1f3ed; }
+.cell {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(21, 43, 39, .035);
+  border-radius: 17px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: clamp(42px, 6vw, 70px);
+  font-weight: 800;
+  line-height: 1;
+  transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+}
+.cell:not(:disabled):hover { transform: translateY(-2px); background: #fbfcf8; box-shadow: 0 8px 18px rgba(28, 50, 43, .08); }
+.cell:disabled { cursor: default; }
+.cell.mark-x { color: var(--green-deep); }
+.cell.mark-o { color: var(--coral); }
+.game-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; }
+.game-status { min-height: 24px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.round-button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--ink); color: #fff; cursor: pointer; font-size: 11px; font-weight: 750; white-space: nowrap; transition: transform .16s ease, background .16s ease; }
+.round-button:hover { transform: translateY(-1px); background: var(--green-deep); }
+.round-button span:last-child { color: var(--green); font-size: 18px; line-height: 1; }
