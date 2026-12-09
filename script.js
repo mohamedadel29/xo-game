@@ -38,6 +38,7 @@ function selectCell(index) {
   const winningPattern = getWinningPattern();
   if (winningPattern) {
     roundLocked = true;
+    winningPattern.forEach((winningIndex) => cells[winningIndex].classList.add("is-winning"));
     gameStatus.textContent = "Player " + activeMark + " wins the round!";
     cells.forEach((square) => { square.disabled = true; });
     return;
