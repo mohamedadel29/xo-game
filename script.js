@@ -35,6 +35,19 @@ function selectCell(index) {
   cell.classList.add("mark-" + activeMark.toLowerCase());
   cell.disabled = true;
   cell.setAttribute("aria-pressed", "true");
+  const winningPattern = getWinningPattern();
+  if (winningPattern) {
+    roundLocked = true;
+    gameStatus.textContent = "Player " + activeMark + " wins the round!";
+    cells.forEach((square) => { square.disabled = true; });
+    return;
+  }
+  if (boardState.every(Boolean)) {
+    roundLocked = true;
+    gameStatus.textContent = "It's a draw. Start another round?";
+    cells.forEach((square) => { square.disabled = true; });
+    return;
+  }
   activeMark = activeMark === "X" ? "O" : "X";
   showTurn();
 }
