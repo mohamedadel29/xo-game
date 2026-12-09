@@ -44,6 +44,14 @@
           <button class="cell" type="button" data-cell-index="7" aria-label="Row 3, column 2"></button>
           <button class="cell" type="button" data-cell-index="8" aria-label="Row 3, column 3"></button>
         </div>
+        <section class="scoreboard" aria-label="Match score">
+          <div class="score-item"><span class="score-item__label">PLAYER X</span><strong class="score-item__value" id="score-x">0</strong></div>
+          <div class="score-divider" aria-hidden="true"></div>
+          <div class="score-item"><span class="score-item__label">PLAYER O</span><strong class="score-item__value" id="score-o">0</strong></div>
+          <div class="score-divider" aria-hidden="true"></div>
+          <div class="score-item"><span class="score-item__label">DRAWS</span><strong class="score-item__value" id="score-draws">0</strong></div>
+          <button class="reset-scores" id="reset-scores" type="button">Reset scores</button>
+        </section>
         <div class="game-controls">
           <p class="game-status" id="game-status" role="status" aria-live="polite">Player X goes first. Make your move.</p>
           <button class="round-button" id="restart-round" type="button"><span>Start a new round</span><span aria-hidden="true">↻</span></button>
