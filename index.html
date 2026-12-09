@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5ef">
+  <title>XO Studio — Tic-Tac-Toe</title>
+  <!-- Styles and game logic are added in feature branches. -->
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="XO Studio home">
+        <span class="brand__mark">XO</span><span class="brand__name">studio</span>
+      </a>
+      <span class="header-note">THE TWO-PLAYER CLASSIC</span>
+    </header>
+
+    <main class="layout">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> TWO PLAYERS · ONE BOARD</p>
+        <h1 id="page-title">Make your<br><em>next move.</em></h1>
+        <p class="intro__copy">A little friendly rivalry, a lot of close calls. Take turns, find three in a row, and enjoy the rematch.</p>
+        <div class="how-to-play">
+          <span class="how-to-play__number">01</span>
+          <p><strong>Take turns.</strong><br>First to connect three marks wins the round.</p>
+        </div>
+      </section>
+
+      <section class="game-card" aria-label="Tic-Tac-Toe game">
+        <div class="game-card__top">
+          <div><p class="card-eyebrow">YOUR MATCH</p><p class="card-title">Ready when you are.</p></div>
+          <div class="turn-pill" aria-label="Current turn"><span id="turn-symbol">X</span><span id="turn-copy">to play</span></div>
+        </div>
+        <div class="board" id="board" role="group" aria-label="Tic-Tac-Toe board">
+          <!-- BOARD_CELLS -->
+        </div>
+        <!-- GAME_CONTROLS -->
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>GOOD GAMES, GOOD COMPANY.</span><span>XO STUDIO © 2026</span></footer>
+  </div>
+</body>
+</html>
