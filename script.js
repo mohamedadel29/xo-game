@@ -19,11 +19,13 @@ function getWinningPattern() {
 
 function selectCell(index) {
   const cell = cells[index];
-  if (!cell) return;
+  if (!cell || roundLocked || boardState[index]) return;
 
   boardState[index] = activeMark;
   cell.textContent = activeMark;
   cell.classList.add("mark-" + activeMark.toLowerCase());
+  cell.disabled = true;
+  cell.setAttribute("aria-pressed", "true");
   showTurn();
 }
 
