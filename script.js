@@ -3,6 +3,34 @@ const gameStatus = document.querySelector("#game-status");
 const turnSymbol = document.querySelector("#turn-symbol");
 const turnCopy = document.querySelector("#turn-copy");
 const restartButton = document.querySelector("#restart-round");
+const resetScoresButton = document.querySelector("#reset-scores");
+const scoreX = document.querySelector("#score-x");
+const scoreO = document.querySelector("#score-o");
+const scoreDraws = document.querySelector("#score-draws");
+const SCORE_STORAGE_KEY = "xo-studio-scores-v1";
+function loadScores() {
+  try {
+    const savedScores = JSON.parse(localStorage.getItem(SCORE_STORAGE_KEY) || "null");
+    if (savedScores && [savedScores.X, savedScores.O, savedScores.draws].every(Number.isInteger)) {
+      return { X: Math.max(0, savedScores.X), O: Math.max(0, savedScores.O), draws: Math.max(0, savedScores.draws) };
+    }
+  } catch (error) {
+    // The game still works when browser storage is unavailable.
+  }
+  return { X: 0, O: 0, draws: 0 };
+}
+let scores = loadScores();
+
+function updateScores() {
+  scoreX.textContent = scores.X;
+  scoreO.textContent = scores.O;
+  scoreDraws.textContent = scores.draws;
+  try {
+    localStorage.setItem(SCORE_STORAGE_KEY, JSON.stringify(scores));
+  } catch (error) {
+    // Keep the current session playable if storage is blocked.
+  }
+}
 const boardState = Array(9).fill("");
 let activeMark = "X";
 let roundLocked = false;
@@ -39,12 +67,16 @@ function selectCell(index) {
   if (winningPattern) {
     roundLocked = true;
     winningPattern.forEach((winningIndex) => cells[winningIndex].classList.add("is-winning"));
+    scores[activeMark] += 1;
+    updateScores();
     gameStatus.textContent = "Player " + activeMark + " wins the round!";
     cells.forEach((square) => { square.disabled = true; });
     return;
   }
   if (boardState.every(Boolean)) {
     roundLocked = true;
+    scores.draws += 1;
+    updateScores();
     gameStatus.textContent = "It's a draw. Start another round?";
     cells.forEach((square) => { square.disabled = true; });
     return;
@@ -69,5 +101,7 @@ function resetRound() {
 cells.forEach((cell, index) => {
   cell.addEventListener("click", () => selectCell(index));
 });
-restartButton.addEventListener("click", resetRound);
+restartButton.addEventListener("click", resetRound);`r`nresetScoresButton.addEventListener("click", () => {`r`n  scores = { X: 0, O: 0, draws: 0 };`r`n  updateScores();`r`n  gameStatus.textContent = "Scores reset. Keep playing!";`r`n});
 showTurn();
+
+updateScores();

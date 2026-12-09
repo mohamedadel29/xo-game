@@ -102,3 +102,12 @@ h1 em { color: var(--green-deep); font-family: Georgia, "Times New Roman", serif
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+.scoreboard { display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr auto; align-items: center; gap: 13px; margin-top: 17px; padding: 14px 14px 12px; border: 1px solid var(--line); border-radius: 18px; }
+.score-item { display: flex; flex-direction: column; gap: 5px; }
+.score-item__label { color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .13em; }
+.score-item__value { color: var(--ink); font-size: 22px; line-height: 1; letter-spacing: -.05em; }
+.score-divider { width: 1px; height: 28px; background: var(--line); }
+.reset-scores { padding: 8px 9px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); cursor: pointer; font-size: 9px; font-weight: 750; white-space: nowrap; }
+.reset-scores:hover { background: #f3f5ef; color: var(--ink); }
+@media (max-width: 720px) { .scoreboard { grid-template-columns: 1fr 1px 1fr 1px 1fr; gap: 9px; padding: 12px 10px; } .reset-scores { grid-column: 1 / -1; justify-self: end; } }
