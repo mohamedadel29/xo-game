@@ -13,8 +13,17 @@ function showTurn() {
   gameStatus.textContent = "Player " + activeMark + ", make your move.";
 }
 
+const WINNING_PATTERNS = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8],
+  [0, 3, 6], [1, 4, 7], [2, 5, 8],
+  [0, 4, 8], [2, 4, 6]
+];
+
 function getWinningPattern() {
-  return null;
+  return WINNING_PATTERNS.find((pattern) => {
+    const [a, b, c] = pattern;
+    return boardState[a] && boardState[a] === boardState[b] && boardState[a] === boardState[c];
+  }) || null;
 }
 
 function selectCell(index) {
@@ -26,6 +35,20 @@ function selectCell(index) {
   cell.classList.add("mark-" + activeMark.toLowerCase());
   cell.disabled = true;
   cell.setAttribute("aria-pressed", "true");
+  const winningPattern = getWinningPattern();
+  if (winningPattern) {
+    roundLocked = true;
+    winningPattern.forEach((winningIndex) => cells[winningIndex].classList.add("is-winning"));
+    gameStatus.textContent = "Player " + activeMark + " wins the round!";
+    cells.forEach((square) => { square.disabled = true; });
+    return;
+  }
+  if (boardState.every(Boolean)) {
+    roundLocked = true;
+    gameStatus.textContent = "It's a draw. Start another round?";
+    cells.forEach((square) => { square.disabled = true; });
+    return;
+  }
   activeMark = activeMark === "X" ? "O" : "X";
   showTurn();
 }
