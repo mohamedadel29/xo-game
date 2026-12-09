@@ -10,7 +10,7 @@ let roundLocked = false;
 function showTurn() {
   turnSymbol.textContent = activeMark;
   turnCopy.textContent = "to play";
-  gameStatus.textContent = "Player " + activeMark + " goes first. Make your move.";
+  gameStatus.textContent = "Player " + activeMark + ", make your move.";
 }
 
 function getWinningPattern() {
@@ -26,6 +26,7 @@ function selectCell(index) {
   cell.classList.add("mark-" + activeMark.toLowerCase());
   cell.disabled = true;
   cell.setAttribute("aria-pressed", "true");
+  activeMark = activeMark === "X" ? "O" : "X";
   showTurn();
 }
 
