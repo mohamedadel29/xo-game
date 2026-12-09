@@ -101,7 +101,7 @@ function resetRound() {
 cells.forEach((cell, index) => {
   cell.addEventListener("click", () => selectCell(index));
 });
-restartButton.addEventListener("click", resetRound);
+restartButton.addEventListener("click", resetRound);`r`nresetScoresButton.addEventListener("click", () => {`r`n  scores = { X: 0, O: 0, draws: 0 };`r`n  updateScores();`r`n  gameStatus.textContent = "Scores reset. Keep playing!";`r`n});
 showTurn();
 
 updateScores();
