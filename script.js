@@ -7,12 +7,29 @@ const resetScoresButton = document.querySelector("#reset-scores");
 const scoreX = document.querySelector("#score-x");
 const scoreO = document.querySelector("#score-o");
 const scoreDraws = document.querySelector("#score-draws");
-let scores = { X: 0, O: 0, draws: 0 };
+const SCORE_STORAGE_KEY = "xo-studio-scores-v1";
+function loadScores() {
+  try {
+    const savedScores = JSON.parse(localStorage.getItem(SCORE_STORAGE_KEY) || "null");
+    if (savedScores && [savedScores.X, savedScores.O, savedScores.draws].every(Number.isInteger)) {
+      return { X: Math.max(0, savedScores.X), O: Math.max(0, savedScores.O), draws: Math.max(0, savedScores.draws) };
+    }
+  } catch (error) {
+    // The game still works when browser storage is unavailable.
+  }
+  return { X: 0, O: 0, draws: 0 };
+}
+let scores = loadScores();
 
 function updateScores() {
   scoreX.textContent = scores.X;
   scoreO.textContent = scores.O;
   scoreDraws.textContent = scores.draws;
+  try {
+    localStorage.setItem(SCORE_STORAGE_KEY, JSON.stringify(scores));
+  } catch (error) {
+    // Keep the current session playable if storage is blocked.
+  }
 }
 const boardState = Array(9).fill("");
 let activeMark = "X";
